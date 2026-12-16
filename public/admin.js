@@ -20,6 +20,10 @@ async function load() {
     document.getElementById('taps').textContent = s.findNearbyTaps ?? 0;
     document.getElementById('results').textContent = s.resultViews ?? 0;
     document.getElementById('total').textContent = s.totalEvents ?? 0;
+    const countries = s.byCountry || [];
+    document.getElementById('countries').innerHTML = countries.length
+      ? '<strong style="color:#7A1C2C;">Top countries:</strong> ' + countries.map(c => `${esc(c.country)} (${esc(c.count)})`).join(' · ')
+      : '';
     const recent = s.recent || [];
     rows.innerHTML = recent.length ? recent.map(r => `<tr>
       <td>${esc(r.created_at)}</td>
@@ -27,7 +31,8 @@ async function load() {
       <td>${esc(r.meal)}</td>
       <td>${esc(r.goal)}</td>
       <td>${esc(r.time_of_day)}</td>
-    </tr>`).join('') : '<tr><td colspan="5" class="muted">No events yet.</td></tr>';
+      <td>${esc(r.country || '')}</td>
+    </tr>`).join('') : '<tr><td colspan="6" class="muted">No events yet.</td></tr>';
     status.textContent = 'Stats loaded.'; status.className = 'ok';
   } catch (e) {
     status.textContent = 'Network error loading stats.'; status.className = 'err';

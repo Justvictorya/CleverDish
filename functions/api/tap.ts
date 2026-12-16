@@ -94,6 +94,8 @@ export async function onRequestPost(context: { request: Request; env: Env }): Pr
   // Store ref/path in meal-adjacent context by packing into meal only when empty? No.
   // Keep schema simple: use meal field for page/path on visits.
   const detail = kind === 'visit' ? clean(body.path || body.ref || '/', 120) : meal;
+  const cf = (request as unknown as { cf?: { country?: string } }).cf;
+  const country = clean(cf?.country, 8).toUpperCase();
 
   if (!env.DB) {
     return json({ ok: true, stored: false });
@@ -101,10 +103,10 @@ export async function onRequestPost(context: { request: Request; env: Env }): Pr
 
   try {
     await env.DB.prepare(
-      `INSERT INTO tap_events (kind, meal, goal, time_of_day, created_at)
-       VALUES (?, ?, ?, ?, ?)`
+      `INSERT INTO tap_events (kind, meal, goal, time_of_day, created_at, country)
+       VALUES (?, ?, ?, ?, ?, ?)`
     )
-      .bind(kind, detail, goal, timeOfDay, new Date().toISOString())
+      .bind(kind, detail, goal, timeOfDay, new Date().toISOString(), country)
       .run();
     return json({ ok: true, stored: true });
   } catch (err) {
@@ -125,9 +127,13 @@ export async function onRequestGet(context: { request: Request; env: Env }): Pro
     const visits = await env.DB.prepare(`SELECT COUNT(*) AS count FROM tap_events WHERE kind='visit'`).first<{ count: number }>();
     const taps = await env.DB.prepare(`SELECT COUNT(*) AS count FROM tap_events WHERE kind='find_nearby'`).first<{ count: number }>();
     const results = await env.DB.prepare(`SELECT COUNT(*) AS count FROM tap_events WHERE kind='result_view'`).first<{ count: number }>();
+    const byCountry = await env.DB.prepare(
+      `SELECT COALESCE(NULLIF(country, ''), 'Unknown') AS country, COUNT(*) AS count
+       FROM tap_events GROUP BY COALESCE(NULLIF(country, ''), 'Unknown') ORDER BY count DESC LIMIT 10`
+    ).all<{ country: string; count: number }>();
     const recent = await env.DB.prepare(
-      `SELECT kind, meal, goal, time_of_day, created_at FROM tap_events ORDER BY id DESC LIMIT 30`
-    ).all<{ kind: string; meal: string; goal: string; time_of_day: string; created_at: string }>();
+      `SELECT kind, meal, goal, time_of_day, created_at, country FROM tap_events ORDER BY id DESC LIMIT 30`
+    ).all<{ kind: string; meal: string; goal: string; time_of_day: string; created_at: string; country: string }>();
 
     return json({
       ok: true,
@@ -137,6 +143,7 @@ export async function onRequestGet(context: { request: Request; env: Env }): Pro
         findNearbyTaps: taps?.count ?? 0,
         resultViews: results?.count ?? 0,
         totalEvents: total?.count ?? 0,
+        byCountry: byCountry.results ?? [],
         recent: recent.results ?? []
       }
     });
