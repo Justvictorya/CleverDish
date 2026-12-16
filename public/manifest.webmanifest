@@ -1,13 +1,13 @@
 {
-  "name": "CleverDish — Smart Nutrition & Open-Market Budget Engine",
+  "name": "CleverDish — Find your next meal",
   "short_name": "CleverDish",
-  "description": "28-day rotational meal plans, photo-verified streaks, open-market price ledger and pocket money budgeting.",
+  "description": "Pick a goal, pick a time, and get a meal idea with a nearby place to buy it.",
   "start_url": "/",
   "display": "standalone",
-  "background_color": "#7A1C2C",
+  "background_color": "#FFF9F3",
   "theme_color": "#7A1C2C",
   "orientation": "portrait-primary",
-  "categories": ["food", "health", "fitness", "finance"],
+  "categories": ["food", "health", "lifestyle"],
   "icons": [
     {
       "src": "/manifest-icon-192.png",
