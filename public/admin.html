@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>CleverDish Analytics</title>
+  <style>
+    body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; background:#FFF9F3; color:#1a1a1a; margin:0; padding:24px; }
+    .wrap { max-width: 860px; margin: 0 auto; }
+    h1 { color:#7A1C2C; margin:0 0 6px; }
+    .muted { color:#666; margin:0 0 20px; }
+    .card { background:#fff; border:1px solid #eadfda; border-radius:16px; padding:18px; margin-bottom:16px; }
+    .row { display:flex; gap:10px; flex-wrap:wrap; align-items:center; }
+    input { padding:10px 12px; border-radius:10px; border:1px solid #d8cfc9; min-width:260px; font-size:14px; }
+    button { padding:10px 14px; border-radius:10px; border:0; background:#7A1C2C; color:#fff; font-weight:700; cursor:pointer; }
+    button.secondary { background:#f2e8e5; color:#7A1C2C; }
+    .stats { display:grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap:12px; margin-top:14px; }
+    .stat { background:#FFF9F3; border:1px solid #eadfda; border-radius:12px; padding:14px; }
+    .num { font-size:28px; font-weight:800; color:#7A1C2C; }
+    .label { font-size:12px; color:#666; font-weight:600; text-transform:uppercase; letter-spacing:.04em; }
+    table { width:100%; border-collapse: collapse; font-size:13px; }
+    th, td { text-align:left; padding:8px 6px; border-bottom:1px solid #eee4df; vertical-align:top; }
+    th { color:#7A1C2C; font-size:12px; }
+    .err { color:#b42318; font-weight:600; }
+    .ok { color:#1a7f46; font-weight:600; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <h1>CleverDish Analytics</h1>
+    <p class="muted">Private traffic view. Enter your analytics key to load stats.</p>
+
+    <div class="card">
+      <div class="row">
+        <input id="key" type="password" placeholder="Analytics key" autocomplete="off" />
+        <button id="load">Load stats</button>
+        <button id="save" class="secondary">Remember key on this device</button>
+      </div>
+      <p id="status" class="muted" style="margin:10px 0 0;"></p>
+      <div class="stats" id="stats" style="display:none;">
+        <div class="stat"><div class="num" id="visits">0</div><div class="label">Visits</div></div>
+        <div class="stat"><div class="num" id="taps">0</div><div class="label">Find nearby taps</div></div>
+        <div class="stat"><div class="num" id="results">0</div><div class="label">Result views</div></div>
+        <div class="stat"><div class="num" id="total">0</div><div class="label">Total events</div></div>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2 style="margin:0 0 10px;font-size:16px;color:#7A1C2C;">Recent activity</h2>
+      <div style="overflow:auto;">
+        <table>
+          <thead><tr><th>Time (UTC)</th><th>Event</th><th>Meal / Page</th><th>Goal</th><th>Time of day</th></tr></thead>
+          <tbody id="rows"><tr><td colspan="5" class="muted">No data loaded.</td></tr></tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+  <script src="/admin.js" defer></script>
+</body>
+</html>

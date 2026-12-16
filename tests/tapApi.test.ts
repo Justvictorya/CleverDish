@@ -12,7 +12,13 @@ function fakeDb() {
         _binds: [] as unknown[],
         bind(...values: unknown[]) { stmt._binds = values; return stmt; },
         async run() { rows.push({ sql, binds: stmt._binds }); return { success: true }; },
-        async first<T>() { return { count: rows.filter(r => r.sql.includes('INSERT')).length } as T; }
+        async first<T>() {
+          if (sql.includes("kind='visit'")) return { count: rows.filter(r => r.sql.includes('INSERT') && r.binds[0] === 'visit').length } as T;
+          if (sql.includes("kind='find_nearby'")) return { count: rows.filter(r => r.sql.includes('INSERT') && r.binds[0] === 'find_nearby').length } as T;
+          if (sql.includes("kind='result_view'")) return { count: rows.filter(r => r.sql.includes('INSERT') && r.binds[0] === 'result_view').length } as T;
+          return { count: rows.filter(r => r.sql.includes('INSERT')).length } as T;
+        },
+        async all<T>() { return { results: [] as T[] }; }
       };
       return stmt;
     }
@@ -38,14 +44,24 @@ test('POST /api/tap inserts a row when DB is bound', async () => {
   assert.equal(db.rows[0].binds[1], 'Jollof rice');
 });
 
-test('GET /api/tap returns count when DB is bound', async () => {
+test('GET /api/tap rejects missing key', async () => {
   const db = fakeDb();
-  const req = new Request('https://x/api/tap', { method: 'POST', body: JSON.stringify({ meal: 'Oatmeal', goal: 'maintain_weight', timeOfDay: 'morning' }) });
-  await onRequestPost({ request: req, env: { DB: db as any } });
-  const res = await onRequestGet({ env: { DB: db as any } });
+  const res = await onRequestGet({ request: new Request('https://x/api/tap'), env: { DB: db as any, ANALYTICS_KEY: 'secret' } });
+  assert.equal(res.status, 401);
+});
+
+test('GET /api/tap returns stats with valid key', async () => {
+  const db = fakeDb();
+  const post = new Request('https://x/api/tap', { method: 'POST', body: JSON.stringify({ kind: 'visit', path: '/' }) });
+  await onRequestPost({ request: post, env: { DB: db as any } });
+  const post2 = new Request('https://x/api/tap', { method: 'POST', body: JSON.stringify({ kind: 'find_nearby', meal: 'Oatmeal', goal: 'maintain_weight', timeOfDay: 'morning' }) });
+  await onRequestPost({ request: post2, env: { DB: db as any } });
+
+  const res = await onRequestGet({ request: new Request('https://x/api/tap', { headers: { authorization: 'Bearer secret' } }), env: { DB: db as any, ANALYTICS_KEY: 'secret' } });
   const body = await res.json() as any;
   assert.equal(body.ok, true);
-  assert.equal(body.count, 1);
+  assert.equal(body.stats.visits, 1);
+  assert.equal(body.stats.findNearbyTaps, 1);
 });
 
 test('POST /api/tap is tolerant when DB is missing', async () => {

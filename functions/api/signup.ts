@@ -47,6 +47,18 @@ function json(body: unknown, status = 200): Response {
   });
 }
 
+const hits = new Map<string, { count: number; resetAt: number }>();
+function limited(ip: string, limit: number, windowMs: number): boolean {
+  const now = Date.now();
+  const b = hits.get(ip);
+  if (!b || b.resetAt <= now) { hits.set(ip, { count: 1, resetAt: now + windowMs }); return false; }
+  b.count += 1;
+  return b.count > limit;
+}
+function clientIp(request: Request): string {
+  return request.headers.get('cf-connecting-ip') || request.headers.get('x-forwarded-for')?.split(',')[0].trim() || 'unknown';
+}
+
 async function verifyGoogleToken(credential: string): Promise<TokenInfo | null> {
   try {
     const res = await fetch(
@@ -61,6 +73,9 @@ async function verifyGoogleToken(credential: string): Promise<TokenInfo | null> 
 
 export async function onRequestPost(context: { request: Request; env: Env }): Promise<Response> {
   const { request, env } = context;
+  if (limited(`signup:${clientIp(request)}`, 20, 60 * 60 * 1000)) {
+    return json({ ok: false, error: 'rate_limited' }, 429);
+  }
 
   let credential = '';
   try {

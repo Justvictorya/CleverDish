@@ -1,6 +1,6 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { pickMeal, type Goal, type TimeOfDay, type MvpMeal } from '../data/mvpMeals';
-import { mapsSearchUrl, reportFindNearbyTap } from '../utils/taps';
+import { mapsSearchUrl, reportFindNearbyTap, reportResultView, reportVisit } from '../utils/taps';
 
 type Step = 'goal' | 'time' | 'result';
 
@@ -29,6 +29,16 @@ export function PlayfulMVP() {
   const [goal, setGoal] = useState<Goal | null>(null);
   const [time, setTime] = useState<TimeOfDay | null>(null);
   const [meal, setMeal] = useState<MvpMeal | null>(null);
+
+  useEffect(() => {
+    reportVisit();
+  }, []);
+
+  useEffect(() => {
+    if (step === 'result' && meal && goal && time) {
+      reportResultView({ meal: meal.name, goal, timeOfDay: time });
+    }
+  }, [step, meal, goal, time]);
 
   const chooseGoal = (next: Goal) => {
     setGoal(next);

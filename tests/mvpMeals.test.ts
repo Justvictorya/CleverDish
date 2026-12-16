@@ -6,11 +6,11 @@ import type { Goal, TimeOfDay } from '../src/data/mvpMeals';
 const goals: Goal[] = ['lose_weight', 'maintain_weight', 'gain_weight'];
 const times: TimeOfDay[] = ['morning', 'afternoon', 'evening'];
 
-test('every goal+time has at least two meal options', () => {
+test('every goal+time has at least 30 meal options', () => {
   for (const goal of goals) {
     for (const time of times) {
       const matches = MVP_MEALS.filter((m) => m.goals.includes(goal) && m.times.includes(time));
-      assert.ok(matches.length >= 2, `${goal}/${time} has ${matches.length} meal(s)`);
+      assert.ok(matches.length >= 30, `${goal}/${time} has ${matches.length} meal(s)`);
     }
   }
 });

@@ -406,6 +406,10 @@ async function generateWithFallback(
 
 app.post('/api/auth/register', (req, res) => {
   try {
+    const rl = rateLimit(`register:${clientIp(req)}`, 20, 60 * 60 * 1000);
+    if (!rl.allowed) {
+      return res.status(429).json({ error: 'Too many registration attempts. Please wait and try again.' });
+    }
     const { userId } = req.body;
     if (!userId || typeof userId !== 'string' || userId.length < 4 || userId.length > 80) {
       return res.status(400).json({ error: 'A valid profile id (userId) is required to register this device.' });
@@ -544,7 +548,8 @@ app.post('/api/prices/submit', requireAuth, (req, res) => {
   try {
     const { stapleId, stapleName, marketName, country, currency, price, reportedBy } = req.body;
 
-    if (!stapleId || !price || Number(price) <= 0) {
+    const numericPrice = Number(price);
+    if (!stapleId || !Number.isFinite(numericPrice) || numericPrice <= 0 || numericPrice > 5000000) {
       return res.status(400).json({ error: 'Invalid staple price submission parameters.' });
     }
 
@@ -559,13 +564,13 @@ app.post('/api/prices/submit', requireAuth, (req, res) => {
 
     const newSample = {
       id: 'samp_' + Date.now() + '_' + Math.random().toString(36).substring(2, 7),
-      stapleId: String(stapleId),
-      stapleName: String(stapleName || stapleId),
-      marketName: String(marketName || 'Local Market'),
-      country: String(country || 'NG'),
-      currency: String(currency || 'NGN'),
-      price: Number(price),
-      reportedBy: String(reportedBy || 'Verified Shopper'),
+      stapleId: String(stapleId).slice(0, 80),
+      stapleName: String(stapleName || stapleId).slice(0, 120),
+      marketName: String(marketName || 'Local Market').slice(0, 120),
+      country: String(country || 'NG').slice(0, 8),
+      currency: String(currency || 'NGN').slice(0, 8),
+      price: numericPrice,
+      reportedBy: String(reportedBy || 'Verified Shopper').slice(0, 40),
       verified: true,
       timestamp: Date.now()
     };

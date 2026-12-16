@@ -10,240 +10,195 @@ export type MvpMeal = {
   calories: number;
 };
 
-export const MVP_MEALS: MvpMeal[] = [
-  // Morning — lose weight
-  {
-    name: 'Oatmeal with berries',
-    goals: ['lose_weight'],
-    times: ['morning'],
-    why: 'High-fiber and filling, so you start the day satisfied without a heavy calorie load.',
-    cue: '1 bowl (about 300 kcal) · add a handful of berries',
-    calories: 300
-  },
-  {
-    name: 'Greek yogurt with fruit',
-    goals: ['lose_weight'],
-    times: ['morning'],
-    why: 'Protein-rich and light, which helps curb mid-morning cravings.',
-    cue: '1 cup yogurt + fruit (about 280 kcal)',
-    calories: 280
-  },
-  {
-    name: 'Egg white omelette with spinach',
-    goals: ['lose_weight'],
-    times: ['morning'],
-    why: 'Lean protein and greens give you a strong start with few calories.',
-    cue: '2–3 egg whites + veggies (about 260 kcal)',
-    calories: 260
-  },
+type BaseMeal = { name: string };
 
-  // Morning — maintain weight
-  {
-    name: 'Avocado toast with eggs',
-    goals: ['maintain_weight'],
-    times: ['morning'],
-    why: 'A balanced mix of carbs, healthy fats, and protein to keep your morning steady.',
-    cue: '2 slices + 1–2 eggs (about 420 kcal)',
-    calories: 420
-  },
-  {
-    name: 'Peanut butter banana toast',
-    goals: ['maintain_weight'],
-    times: ['morning'],
-    why: 'Carbs and healthy fats for steady energy through the morning.',
-    cue: '2 slices + 1 tbsp peanut butter (about 430 kcal)',
-    calories: 430
-  },
-  {
-    name: 'Fruit smoothie bowl',
-    goals: ['maintain_weight'],
-    times: ['morning'],
-    why: 'A balanced, refreshing breakfast with fruit, yogurt, and a bit of crunch.',
-    cue: '1 medium bowl (about 400 kcal)',
-    calories: 400
-  },
+const MORNING: BaseMeal[] = [
+  { name: 'Oatmeal with berries' },
+  { name: 'Greek yogurt with fruit' },
+  { name: 'Egg white omelette with spinach' },
+  { name: 'Avocado toast with eggs' },
+  { name: 'Peanut butter banana toast' },
+  { name: 'Fruit smoothie bowl' },
+  { name: 'Pancakes with peanut butter and banana' },
+  { name: 'Breakfast burrito with eggs' },
+  { name: 'Chia pudding with mango' },
+  { name: 'Scrambled eggs with tomatoes' },
+  { name: 'Cottage cheese with pineapple' },
+  { name: 'Whole grain cereal with milk' },
+  { name: 'Banana protein smoothie' },
+  { name: 'Poached eggs on toast' },
+  { name: 'Apple and almond butter oats' },
+  { name: 'Vegetable egg muffin cups' },
+  { name: 'Yogurt parfait with granola' },
+  { name: 'Smoked salmon on whole grain toast' },
+  { name: 'French toast with berries' },
+  { name: 'Muesli with milk and fruit' },
+  { name: 'Spinach and mushroom omelette' },
+  { name: 'Papaya bowl with yogurt' },
+  { name: 'Breakfast quinoa bowl' },
+  { name: 'Egg and avocado wrap' },
+  { name: 'Porridge with honey and nuts' },
+  { name: 'Turkey and egg breakfast sandwich' },
+  { name: 'Mango smoothie with oats' },
+  { name: 'Akara and pap' },
+  { name: 'Moi moi with oats' },
+  { name: 'Plantain and eggs' },
+  { name: 'Shakshuka with bread' },
+  { name: 'Waffles with fruit and yogurt' },
+  { name: 'Bagel with cream cheese and tomato' },
+  { name: 'Rice porridge with egg' },
+  { name: 'Peanut butter oatmeal smoothie' },
+  { name: 'Boiled eggs with sweet potato' }
+];
 
-  // Morning — gain weight
-  {
-    name: 'Pancakes with peanut butter and banana',
-    goals: ['gain_weight'],
-    times: ['morning'],
-    why: 'Calorie-dense and satisfying, a solid start when you need more fuel.',
-    cue: '3 pancakes + topping (about 650 kcal)',
-    calories: 650
-  },
-  {
-    name: 'Oatmeal with banana and nuts',
-    goals: ['gain_weight'],
-    times: ['morning'],
-    why: 'Hearty carbs plus healthy fats to push your morning calories up.',
-    cue: '1 large bowl + nuts (about 600 kcal)',
-    calories: 600
-  },
-  {
-    name: 'Breakfast burrito with eggs',
-    goals: ['gain_weight'],
-    times: ['morning'],
-    why: 'Packed with protein and carbs to fuel muscle and energy from the morning.',
-    cue: '1 large burrito (about 680 kcal)',
-    calories: 680
-  },
+const AFTERNOON: BaseMeal[] = [
+  { name: 'Grilled chicken salad' },
+  { name: 'Lentil soup with vegetables' },
+  { name: 'Tuna salad wrap' },
+  { name: 'Chicken stir fry with rice' },
+  { name: 'Turkey sandwich with salad' },
+  { name: 'Rice and beans bowl' },
+  { name: 'Beef burrito bowl' },
+  { name: 'Chicken pasta' },
+  { name: 'Salmon rice bowl' },
+  { name: 'Grilled fish tacos' },
+  { name: 'Quinoa and black bean bowl' },
+  { name: 'Chicken Caesar salad' },
+  { name: 'Vegetable fried rice with egg' },
+  { name: 'Hummus wrap with veggies' },
+  { name: 'Jollof rice with grilled chicken' },
+  { name: 'Spaghetti bolognese' },
+  { name: 'Sushi rice bowl with salmon' },
+  { name: 'Chicken shawarma wrap' },
+  { name: 'Baked potato with tuna' },
+  { name: 'Tomato soup with grilled cheese' },
+  { name: 'Poke bowl with chicken' },
+  { name: 'Couscous with roasted vegetables' },
+  { name: 'Shrimp stir fry with noodles' },
+  { name: 'Bean and cheese quesadilla' },
+  { name: 'Chicken noodle soup' },
+  { name: 'Greek salad with grilled chicken' },
+  { name: 'Teriyaki chicken bowl' },
+  { name: 'Falafel bowl with hummus' },
+  { name: 'Beef burger with side salad' },
+  { name: 'Vegetable curry with rice' },
+  { name: 'Fish and chips (light portion)' },
+  { name: 'Chicken burrito' },
+  { name: 'Egusi soup with swallow (small portion)' },
+  { name: 'Yam porridge with vegetables' },
+  { name: 'Pho noodle soup with beef' },
+  { name: 'Caprese sandwich with chicken' }
+];
 
-  // Afternoon — lose weight
-  {
-    name: 'Grilled chicken salad',
-    goals: ['lose_weight'],
-    times: ['afternoon'],
-    why: 'Lean protein and lots of volume to keep you full through the afternoon.',
-    cue: '1 big bowl (about 380 kcal) · go easy on dressing',
-    calories: 380
-  },
-  {
-    name: 'Lentil soup with vegetables',
-    goals: ['lose_weight'],
-    times: ['afternoon'],
-    why: 'Fiber-rich and warming, with plenty of fullness for few calories.',
-    cue: '1 large bowl (about 350 kcal)',
-    calories: 350
-  },
-  {
-    name: 'Tuna salad wrap',
-    goals: ['lose_weight'],
-    times: ['afternoon'],
-    why: 'Protein-packed and portable, without the heaviness of a big lunch.',
-    cue: '1 wrap (about 360 kcal)',
-    calories: 360
-  },
+const EVENING: BaseMeal[] = [
+  { name: 'Grilled fish with vegetables' },
+  { name: 'Vegetable soup with chicken' },
+  { name: 'Chicken lettuce wraps' },
+  { name: 'Grilled salmon with rice and vegetables' },
+  { name: 'Chicken fajita bowl' },
+  { name: 'Tofu stir fry noodles' },
+  { name: 'Beef and rice bowl' },
+  { name: 'Chicken shawarma plate' },
+  { name: 'Pasta with meat sauce' },
+  { name: 'Roast chicken with sweet potato' },
+  { name: 'Shrimp and vegetable skewers' },
+  { name: 'Turkey chili with beans' },
+  { name: 'Baked cod with lemon and greens' },
+  { name: 'Mushroom risotto' },
+  { name: 'Grilled steak with salad' },
+  { name: 'Chicken curry with rice' },
+  { name: 'Stir fried noodles with vegetables' },
+  { name: 'Stuffed bell peppers with beef' },
+  { name: 'Lemon herb chicken with quinoa' },
+  { name: 'Ramen bowl with egg and chicken' },
+  { name: 'Baked salmon with potatoes' },
+  { name: 'Vegetable lasagna' },
+  { name: 'Chicken tikka with rice' },
+  { name: 'Black bean tacos' },
+  { name: 'Prawn pasta with garlic' },
+  { name: 'Beef stir fry with broccoli' },
+  { name: 'Okra soup with fish' },
+  { name: 'Grilled chicken with plantain' },
+  { name: 'Miso soup with tofu and rice' },
+  { name: 'Lamb kebab with couscous' },
+  { name: 'Jollof rice with fish' },
+  { name: 'Chicken and vegetable stew' },
+  { name: 'Sweet potato and chickpea curry' },
+  { name: 'Spaghetti with grilled shrimp' },
+  { name: 'Roasted turkey with vegetables' },
+  { name: 'Efo riro with fish' }
+];
 
-  // Afternoon — maintain weight
-  {
-    name: 'Chicken stir fry with rice',
-    goals: ['maintain_weight'],
-    times: ['afternoon'],
-    why: 'A balanced plate of protein, veggies, and carbs for steady afternoon energy.',
-    cue: '1 plate (about 550 kcal) · half rice, half stir fry',
-    calories: 550
+const GOAL_TONE: Record<Goal, { why: (name: string, time: TimeOfDay) => string; cue: (base: number) => string; kcal: (base: number) => number }> = {
+  lose_weight: {
+    why: (name, time) => {
+      const when = time === 'morning' ? 'start' : time === 'afternoon' ? 'midday' : 'evening';
+      return `A lighter ${when} take on ${name.toLowerCase()} that keeps you full without a heavy calorie load.`;
+    },
+    cue: (base) => `Lighter portion (about ${base} kcal) · add extra veggies if you like`,
+    kcal: (base) => base
   },
-  {
-    name: 'Turkey sandwich with salad',
-    goals: ['maintain_weight'],
-    times: ['afternoon'],
-    why: 'Easy, balanced lunch that keeps you going without weighing you down.',
-    cue: '1 sandwich + side salad (about 500 kcal)',
-    calories: 500
+  maintain_weight: {
+    why: (name, time) => {
+      const when = time === 'morning' ? 'morning' : time === 'afternoon' ? 'afternoon' : 'evening';
+      return `A balanced ${when} plate of ${name.toLowerCase()} to keep your energy steady.`;
+    },
+    cue: (base) => `Balanced portion (about ${base} kcal) · protein + carbs + color`,
+    kcal: (base) => base
   },
-  {
-    name: 'Rice and beans bowl',
-    goals: ['maintain_weight'],
-    times: ['afternoon'],
-    why: 'A hearty, balanced combo of plant protein and carbs that travels well worldwide.',
-    cue: '1 medium bowl (about 520 kcal)',
-    calories: 520
-  },
-
-  // Afternoon — gain weight
-  {
-    name: 'Beef burrito bowl',
-    goals: ['gain_weight'],
-    times: ['afternoon'],
-    why: 'Dense in protein and carbs, great for adding calories without feeling stuffed.',
-    cue: '1 hearty bowl (about 750 kcal)',
-    calories: 750
-  },
-  {
-    name: 'Chicken pasta',
-    goals: ['gain_weight'],
-    times: ['afternoon'],
-    why: 'Carb-heavy with solid protein — a classic fuel-up meal.',
-    cue: '1 large plate (about 720 kcal)',
-    calories: 720
-  },
-  {
-    name: 'Salmon rice bowl',
-    goals: ['gain_weight'],
-    times: ['afternoon'],
-    why: 'Protein and healthy fats with rice for a clean, calorie-rich lunch.',
-    cue: '1 large bowl (about 700 kcal)',
-    calories: 700
-  },
-
-  // Evening — lose weight
-  {
-    name: 'Grilled fish with vegetables',
-    goals: ['lose_weight'],
-    times: ['evening'],
-    why: 'Light but satisfying protein so you finish the day without overeating.',
-    cue: '1 fillet + vegetables (about 380 kcal)',
-    calories: 380
-  },
-  {
-    name: 'Vegetable soup with chicken',
-    goals: ['lose_weight'],
-    times: ['evening'],
-    why: 'Warm, filling, and light — a calm way to close the day.',
-    cue: '1 large bowl (about 340 kcal)',
-    calories: 340
-  },
-  {
-    name: 'Chicken lettuce wraps',
-    goals: ['lose_weight'],
-    times: ['evening'],
-    why: 'Crunchy, protein-forward, and low on carbs for an easy evening meal.',
-    cue: '3–4 wraps (about 320 kcal)',
-    calories: 320
-  },
-
-  // Evening — maintain weight
-  {
-    name: 'Grilled salmon with rice and vegetables',
-    goals: ['maintain_weight'],
-    times: ['evening'],
-    why: 'Balanced protein, carbs, and fats for a satisfying dinner that feels just right.',
-    cue: '1 plate (about 560 kcal)',
-    calories: 560
-  },
-  {
-    name: 'Chicken fajita bowl',
-    goals: ['maintain_weight'],
-    times: ['evening'],
-    why: 'A colourful, balanced bowl with protein and fiber to end the day well.',
-    cue: '1 medium bowl (about 540 kcal)',
-    calories: 540
-  },
-  {
-    name: 'Tofu stir fry noodles',
-    goals: ['maintain_weight'],
-    times: ['evening'],
-    why: 'Plant protein and noodles for a balanced, comforting evening meal.',
-    cue: '1 plate (about 530 kcal)',
-    calories: 530
-  },
-
-  // Evening — gain weight
-  {
-    name: 'Beef and rice bowl',
-    goals: ['gain_weight'],
-    times: ['evening'],
-    why: 'A hearty protein-and-carb dinner to finish the day with enough fuel.',
-    cue: '1 large bowl (about 760 kcal)',
-    calories: 760
-  },
-  {
-    name: 'Chicken shawarma plate',
-    goals: ['gain_weight'],
-    times: ['evening'],
-    why: 'Rich, filling, and packed with protein and carbs for a strong evening meal.',
-    cue: '1 plate with rice/bread (about 730 kcal)',
-    calories: 730
-  },
-  {
-    name: 'Pasta with meat sauce',
-    goals: ['gain_weight'],
-    times: ['evening'],
-    why: 'Comforting, calorie-dense, and easy to eat when you need extra fuel.',
-    cue: '1 large plate (about 740 kcal)',
-    calories: 740
+  gain_weight: {
+    why: (name, time) => {
+      const when = time === 'morning' ? 'morning' : time === 'afternoon' ? 'midday' : 'evening';
+      return `A hearty ${when} serving of ${name.toLowerCase()} to help you add fuel and build up.`;
+    },
+    cue: (base) => `Hearty portion (about ${base} kcal) · add an extra side if needed`,
+    kcal: (base) => base
   }
+};
+
+const BASE_KCAL: Record<TimeOfDay, number> = {
+  morning: 320,
+  afternoon: 480,
+  evening: 500
+};
+
+const GOAL_KCAL_MULT: Record<Goal, number> = {
+  lose_weight: 0.85,
+  maintain_weight: 1,
+  gain_weight: 1.3
+};
+
+// Small deterministic per-name nudge so calories aren't identical.
+function nudge(name: string): number {
+  let h = 0;
+  for (let i = 0; i < name.length; i++) h = (h * 31 + name.charCodeAt(i)) % 90;
+  return h - 45; // -45..44
+}
+
+function buildMeals(bases: BaseMeal[], time: TimeOfDay): MvpMeal[] {
+  const out: MvpMeal[] = [];
+  const goals: Goal[] = ['lose_weight', 'maintain_weight', 'gain_weight'];
+  for (const base of bases) {
+    for (const goal of goals) {
+      const raw = Math.round((BASE_KCAL[time] + nudge(base.name)) * GOAL_KCAL_MULT[goal]);
+      const calories = Math.max(220, Math.min(980, Math.round(raw / 10) * 10));
+      out.push({
+        name: base.name,
+        goals: [goal],
+        times: [time],
+        why: GOAL_TONE[goal].why(base.name, time),
+        cue: GOAL_TONE[goal].cue(calories),
+        calories
+      });
+    }
+  }
+  return out;
+}
+
+export const MVP_MEALS: MvpMeal[] = [
+  ...buildMeals(MORNING, 'morning'),
+  ...buildMeals(AFTERNOON, 'afternoon'),
+  ...buildMeals(EVENING, 'evening')
 ];
 
 export function pickMeal(goal: Goal, time: TimeOfDay, excludeName?: string): MvpMeal {
