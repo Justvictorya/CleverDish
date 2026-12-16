@@ -40,3 +40,28 @@
 }
 
 
+
+@keyframes bubbleFloat {
+  0%, 100% { transform: translateY(0px); }
+  50% { transform: translateY(-8px); }
+}
+
+.bubble-float {
+  animation: bubbleFloat 3.2s ease-in-out infinite;
+}
+
+.bubble-float-delay {
+  animation: bubbleFloat 3.2s ease-in-out 0.6s infinite;
+}
+
+.bubble-float-delay-2 {
+  animation: bubbleFloat 3.2s ease-in-out 1.2s infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .bubble-float,
+  .bubble-float-delay,
+  .bubble-float-delay-2 {
+    animation: none;
+  }
+}
